@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>My Tiny Human</title>
-<meta name="claude:search" content="A 3D pet-care game where you are a big friendly alien looking after a tiny pet human in a glass habitat. Feed it, pat it, scrub it, teach it tricks, buy furniture and hats, and enter it in a pet show. A virtual pet or Tamagotchi-style game with a cartoon look.">
+<meta name="claude:search" content="A 3D pet-care game where you are a big friendly alien looking after a tiny pet human in a glass habitat. Feed it, pat it, scrub it, teach it tricks, adopt it from the adoption center, buy decor, furniture and hats, get it a friend so it is not lonely, and enter it in a pet show. A virtual pet or Tamagotchi-style game with a cartoon look.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&family=Titan+One&display=swap">
 <style>
@@ -737,7 +737,7 @@ function step(dt){tm+=dt;updateParts(dt);if(adopt){stepCenter(dt);return}if(!S||
 function updateParts(dt){for(const p of parts){if(p.l<=0)continue;p.l-=dt;if(p.l<=0){p.s.visible=false;continue}p.vy-=p.g*dt;p.s.position.x+=p.vx*dt;p.s.position.y+=p.vy*dt;p.s.position.z+=p.vz*dt;const k=p.l/p.m;p.s.material.opacity=Math.min(1,k*2);const z=p.z*Math.min(1,(1-k)*6+.3);p.s.scale.set(z,z,1)}}
 function size(){INK.uH.value=innerHeight;ren.setSize(innerWidth,innerHeight,false)}addEventListener('resize',size);size();
 let last=performance.now(),slow=0,qual=0;function lowerQ(){qual++;if(qual===1)ren.setPixelRatio(Math.min(devicePixelRatio,1));if(qual===2){sun.shadow.mapSize.set(1024,1024);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}if(qual===3)ren.setPixelRatio(.8);size()}
-function loop(n){requestAnimationFrame(loop);const raw=(n-last)/1000,dt=Math.min(.05,raw);last=n;if(raw<.25&&!modalOpen){slow=raw>.023?slow+raw:Math.max(0,slow-raw*2);if(slow>4&&qual<3){slow=0;lowerQ()}}if(modalOpen){return}step(dt);ren.render(scene,cam)}
+function loop(n){requestAnimationFrame(loop);const raw=(n-last)/1000,dt=Math.max(0,Math.min(.05,raw));last=n;if(raw<.25&&!modalOpen){slow=raw>.023?slow+raw:Math.max(0,slow-raw*2);if(slow>4&&qual<3){slow=0;lowerQ()}}if(modalOpen){return}step(dt);ren.render(scene,cam)}
 addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
 
 /* ---------- start ---------- */
